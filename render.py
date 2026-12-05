@@ -395,7 +395,9 @@ def render_story(story, work):
     title_seconds = duration_of(title_wav)
     path = work / "f_title.png"
     title = title_frame(base, fonts, story)
-    (title if motion else title.convert("RGB")).save(path, optimize=False)
+      (title if motion else title.convert("RGB")).save(path, optimize=False)
+    # The title card also goes to the app as the video's cover and Story picture.
+    title.convert("RGB").save(work / "thumb.jpg", quality=90)
     spans.append((path, clock, clock + title_seconds))
     # The picture under each stretch of the video, for the moving background.
     plates = [(backdrop, clock, clock + title_seconds)]
@@ -530,7 +532,9 @@ def main():
         try:
             if story.get("motion"):  # Viral Studios episodes have their own renderer
                 from studio_render import render_studio
-                video, thumb = render_studio(story, work)
+                              video = render_story(story, work)
+                thumb = work / "thumb.jpg"
+                thumb = thumb if thumb.exists() else None
             else:  # Viral Vibe Stories: unchanged
                 video, thumb = render_story(story, work), None
             result = upload_reel(story["id"], video, story.get("episode"), thumb)
