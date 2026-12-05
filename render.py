@@ -29,7 +29,7 @@ W, H = 1080, 1920
 FPS = 30
 END_CARD_SECONDS = 3.5
 PRIMARY = (0, 255, 136)
-MAX_UPLOAD_BYTES = 55 * 1024 * 1024  # the app accepts up to 60 MB
+MAX_UPLOAD_BYTES = 44 * 1024 * 1024  # the app accepts up to 60 MB
 
 APP_URL = os.environ.get("APP_URL", "").rstrip("/")
 RENDER_KEY = os.environ.get("RENDER_KEY", "")
