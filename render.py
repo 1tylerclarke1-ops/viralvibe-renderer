@@ -93,6 +93,13 @@ def download(url, dest, attempts=4):
                 raise RuntimeError(f"Could not download {url}: {error}") from error
             time.sleep(3 * attempt)
 
+def fetch_voice(url, dest, text):
+    """An audio link is downloaded; a "kokoro:<voice>" marker is spoken from the text
+    with the free Kokoro voices (the same code The Zombie Files uses)."""
+    if str(url or "").startswith("kokoro:"):
+        from studio_render import kokoro_speech
+        return kokoro_speech(url, text, dest)
+    return download(url, dest)
 
 # ---------------------------------------------------------------------------
 # ffmpeg helpers
@@ -367,14 +374,14 @@ def render_story(story, work):
 
     # Narration: title, every beat, then silence under the follow card.
     audio_parts = []
-    title_wav = to_wav(download(story["title_audio_url"], work / "title.mp3"), work / "title.wav")
+    title_wav = to_wav(fetch_voice(story["title_audio_url"], work / "title.mp3", story.get("title_text") or story.get("title")), work / "title.wav")
     audio_parts.append(title_wav)
 
     beats = []
     # One entry per spoken line: a whole beat for older stories, or each speaker's
     # line in its own voice for stories with a cast.
     for index, beat in enumerate(story.get("beats") or []):
-        mp3 = download(beat["audio_url"], work / f"line{index:03d}.mp3")
+        mp3 = fetch_voice(beat["audio_url"], work / f"line{index:03d}.mp3", beat.get("text") or " ".join(page.get("text", "") for page in beat.get("pages") or []))
         wav = to_wav(mp3, work / f"line{index:03d}.wav")
         audio_parts.append(wav)
         beats.append((beat, duration_of(wav)))
