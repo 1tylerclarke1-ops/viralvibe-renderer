@@ -1,0 +1,87 @@
+name: Vibe Stories (no Base44)
+
+# Narrates, renders and posts Viral Vibe Stories from vibe/queue/ straight to the
+# Facebook Page. Runs every hour; it only posts when one of the day's slots
+# (vibe/config.json) is due, and only once the VIBE_POSTING variable is "true".
+on:
+  schedule:
+    - cron: "35 * * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "preview = render only (download it from the run), post = post to Facebook"
+        type: choice
+        options: [preview, post]
+        default: preview
+      story_id:
+        description: "Optional: a story id from vibe/queue (blank = pick by the genre rules)"
+        required: false
+        default: ""
+      force:
+        description: "Post now even if no slot is due (post mode only)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vibe-post
+  cancel-in-progress: false
+
+jobs:
+  vibe:
+    if: github.event_name != 'schedule' || vars.VIBE_POSTING == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install ffmpeg, Kokoro and Python packages
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg espeak-ng
+          pip install -q -r requirements.txt
+          pip install -q "kokoro>=0.9.4" soundfile
+
+      - name: Download fonts
+        run: |
+          mkdir -p fonts
+          curl -sSfL -o fonts/Outfit.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/outfit/Outfit%5Bwght%5D.ttf"
+          curl -sSfL -o fonts/JetBrainsMono.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/jetbrainsmono/JetBrainsMono%5Bwght%5D.ttf"
+
+      - name: Narrate, render and post
+        env:
+          MODE: ${{ github.event_name == 'schedule' && 'post' || inputs.mode }}
+          STORY_ID: ${{ inputs.story_id }}
+          FORCE: ${{ inputs.force && '1' || '' }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          LEAD_MINUTES: "25"
+        run: python vibe_post.py
+
+      - name: Keep the preview
+        if: always() && (github.event_name != 'schedule' && inputs.mode == 'preview')
+        uses: actions/upload-artifact@v4
+        with:
+          name: vibe-preview
+          path: out/
+          if-no-files-found: ignore
+
+      - name: Record what was posted
+        if: always() && (github.event_name == 'schedule' || inputs.mode == 'post')
+        run: |
+          git config user.name "vibe-bot"
+          git config user.email "vibe-bot@users.noreply.github.com"
+          git add -A vibe
+          if git diff --cached --quiet; then echo "Nothing to record."; exit 0; fi
+          git commit -qm "Vibe Stories: record post $(date -u +%F' '%H:%M)"
+          for attempt in 1 2 3; do
+            git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep 5
+          done
+          exit 1

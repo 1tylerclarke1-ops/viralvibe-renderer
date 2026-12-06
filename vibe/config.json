@@ -1,0 +1,29 @@
+{
+  "timezone": "Europe/London",
+  "slots": ["12:00", "16:00", "19:00"],
+  "hashtags": ["#fblifestyle", "#aigenerated", "#fiction"],
+  "brand": "VIRAL VIBE STORIES",
+  "voices": {
+    "male": ["am_michael", "am_onyx", "am_eric", "am_adam"],
+    "female": ["af_heart", "af_bella", "af_nicole", "af_sarah"]
+  },
+  "story_opening_seconds": 45,
+  "backdrops": [
+    "https://media.base44.com/images/public/6afeea6a6761ba7b66036922/78b1e0821_generated_image.png",
+    "https://media.base44.com/images/public/6afeea6a6761ba7b66036922/50e3e5822_generated_image.png",
+    "https://media.base44.com/images/public/6afeea6a6761ba7b66036922/0fe6fd0c0_generated_image.png",
+    "https://media.base44.com/images/public/6afeea6a6761ba7b66036922/0022e8073_generated_image.png",
+    "https://media.base44.com/images/public/6afeea6a6761ba7b66036922/48c9fc799_generated_image.png",
+    "https://media.base44.com/images/public/6afeea6a6761ba7b66036922/182473ce6_generated_image.png",
+    "https://media.base44.com/images/public/6afeea6a6761ba7b66036922/b75a08aa4_generated_image.png",
+    "https://media.base44.com/images/public/6afeea6a6761ba7b66036922/8861c835f_generated_image.png",
+    "https://media.base44.com/images/public/6afeea6a6761ba7b66036922/db059a5da_ChatGPT_Image_Nov_19__2026__03_11_48_PM-4.png",
+    "https://media.base44.com/images/public/6afeea6a6761ba7b66036922/cb786b4a5_ChatGPT_Image_Nov_19__2026__03_11_47_PM-3.png",
+    "https://media.base44.com/images/public/6afeea6a6761ba7b66036922/9752322c1_ChatGPT_Image_Nov_19__2026__03_11_47_PM-2.png",
+    "https://media.base44.com/images/public/6afeea6a6761ba7b66036922/38acb26d7_generated_image.png",
+    "https://media.base44.com/images/public/6afeea6a6761ba7b66036922/355ab5542_generated_image.png",
+    "https://media.base44.com/images/public/6afeea6a6761ba7b66036922/b8db597e2_generated_image.png",
+    "https://media.base44.com/images/public/6afeea6a6761ba7b66036922/71fe610d8_generated_image.png",
+    "https://media.base44.com/images/public/6afeea6a6761ba7b66036922/5f48360c0_generated_image.png"
+  ]
+}
