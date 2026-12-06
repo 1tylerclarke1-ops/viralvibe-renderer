@@ -72,6 +72,19 @@ jobs:
           path: out/
           if-no-files-found: ignore
 
+      # Also on the "vibe-previews" branch, so it can be opened from a phone.
+      - name: Save the preview to the vibe-previews branch
+        if: github.event_name != 'schedule' && inputs.mode == 'preview'
+        run: |
+          ls out/*.mp4 >/dev/null 2>&1 || exit 0
+          git config user.name "vibe-bot"
+          git config user.email "vibe-bot@users.noreply.github.com"
+          git checkout -q --orphan vibe-previews
+          git rm -rq --cached . || true
+          git add -f out/
+          git commit -qm "Vibe preview $(date -u +%F' '%H:%M)"
+          git push -qf origin vibe-previews
+
       - name: Record what was posted
         if: always() && (github.event_name == 'schedule' || inputs.mode == 'post')
         run: |
