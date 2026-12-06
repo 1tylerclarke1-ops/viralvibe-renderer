@@ -12,7 +12,7 @@ concurrency:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
 
@@ -25,6 +25,8 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg
           pip install -q -r requirements.txt
+
+             pip install -q "kokoro>=0.9.4" soundfile
 
       - name: Download fonts (Outfit, JetBrains Mono)
         run: |
