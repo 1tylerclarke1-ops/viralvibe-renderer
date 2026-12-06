@@ -289,6 +289,27 @@ def photo_story(page_id, thumb):
                      timeout=60), "Picture story")
 
 
+def label_ai(video_id):
+    """Facebook's own "AI info" label (not the hashtag). Graph API v27 lets a Page post's
+    AI self-disclosure be set with is_ai_generated on POST /{post-id}. The video's feed
+    post may take a moment to exist after upload, so this retries."""
+    last = None
+    for attempt in range(6):
+        try:
+            data = fb(requests.get(f"https://graph.facebook.com/v27.0/{video_id}",
+                                   params={"fields": "post_id", "access_token": TOKEN}, timeout=60), "Post lookup")
+            post_id = data.get("post_id")
+            if not post_id:
+                raise RuntimeError("Facebook has not made the post yet")
+            fb(requests.post(f"https://graph.facebook.com/v27.0/{post_id}",
+                             data={"is_ai_generated": "true", "access_token": TOKEN}, timeout=60), "AI label")
+            return "AI label set"
+        except Exception as error:
+            last = error
+            time.sleep(20)
+    return f"AI label failed: {last}"
+
+
 def comment(video_id, message):
     fb(requests.post(f"{GRAPH}/{video_id}/comments", data={"message": message, "access_token": TOKEN}, timeout=60),
        "Comment")
@@ -374,7 +395,7 @@ def main():
     video_id = post_video(page_id, video, description, story["title"])
     print(f"Posted video {video_id}")
     # From here on the video is live: nothing below may stop the story being recorded.
-    notes = [set_cover(video_id, thumb)]
+    notes = [label_ai(video_id), set_cover(video_id, thumb)]
     try:
         video_story(page_id, opening)
         notes.append("Video story posted")
