@@ -16,4 +16,10 @@ Page's own comment. Posted stories move to `vibe/posted/`, failed ones to `vibe/
 `id`, `title`, `trope_label`, `genre` (family_money, relationships, military_veterans,
 neighbours, workplace, parents_kids, strangers_public, housing), `heartwarming`,
 `post_asap`, `caption` (the question posted as the Page comment), `hook`, `beats`
-(list of paragraphs), optional `voice` and `backdrop`.
+(list of paragraphs), `narrator` (`male` or `female`), `names` (every named character),
+optional `voice` (must match the narrator's gender) and `backdrop`.
+
+Before committing a story, run `python vibe/story_check.py`. The posting script runs the
+same check and skips any story that fails it (wrong-gender voice, a reused or competitor
+name, wrong length, asks for likes/follows, vague title). How to write a story:
+`vibe/STORY_SYSTEM.md`.

@@ -1,11 +1,29 @@
 {
   "timezone": "Europe/London",
-  "slots": ["12:00", "16:00", "19:00"],
-  "hashtags": ["#fblifestyle", "#aigenerated", "#fiction"],
+  "slots": [
+    "12:00",
+    "16:00",
+    "19:00"
+  ],
+  "hashtags": [
+    "#fblifestyle",
+    "#aigenerated",
+    "#fiction"
+  ],
   "brand": "VIRAL VIBE STORIES",
   "voices": {
-    "male": ["am_michael", "am_onyx", "am_eric", "am_adam"],
-    "female": ["af_heart", "af_bella", "af_nicole", "af_sarah"]
+    "male": [
+      "am_michael",
+      "am_onyx",
+      "am_eric",
+      "am_adam"
+    ],
+    "female": [
+      "af_heart",
+      "af_bella",
+      "af_nicole",
+      "af_sarah"
+    ]
   },
   "story_opening_seconds": 45,
   "backdrops": [
@@ -25,5 +43,31 @@
     "https://media.base44.com/images/public/6afeea6a6761ba7b66036922/b8db597e2_generated_image.png",
     "https://media.base44.com/images/public/6afeea6a6761ba7b66036922/71fe610d8_generated_image.png",
     "https://media.base44.com/images/public/6afeea6a6761ba7b66036922/5f48360c0_generated_image.png"
+  ],
+  "reserved_names": [
+    "Hollis",
+    "Kip",
+    "Everly",
+    "Brittany",
+    "Britney",
+    "Aurora",
+    "Lenora",
+    "Nora",
+    "Gage",
+    "Britt",
+    "Shep",
+    "Russell",
+    "Diamond",
+    "Paloma",
+    "Benny",
+    "Felix",
+    "Imogen",
+    "Alan",
+    "Edgar",
+    "Cloda",
+    "Hayes",
+    "Rivera",
+    "Patterson",
+    "Miller"
   ]
 }

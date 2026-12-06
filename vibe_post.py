@@ -32,6 +32,9 @@ import requests
 
 import render
 
+sys.path.insert(0, str(Path(__file__).parent / "vibe"))
+import story_check  # noqa: E402
+
 ROOT = Path(__file__).parent
 VIBE = ROOT / "vibe"
 QUEUE, POSTED, FAILED = VIBE / "queue", VIBE / "posted", VIBE / "failed"
@@ -94,12 +97,16 @@ def pick_story(queue, posted):
 
 
 def pick_voice(story, posted):
-    """One narrator per story, alternating male and female between stories."""
+    """One narrator per story. The voice always matches the narrator's gender
+    (story_check.py refuses a mismatch); otherwise avoid repeating the last voice."""
     if story.get("voice"):
         return story["voice"]
     history = sorted((s for s in posted if posted_at(s) and s.get("voice")), key=posted_at)
-    last = history[-1]["voice"] if history else "af_"
-    pool = CONFIG["voices"]["female"] if last.startswith("am_") else CONFIG["voices"]["male"]
+    last = history[-1]["voice"] if history else ""
+    gender = story.get("narrator")
+    if gender not in ("male", "female"):
+        gender = "female" if last.startswith("am_") else "male"
+    pool = [v for v in CONFIG["voices"][gender] if v != last] or CONFIG["voices"][gender]
     return random.choice(pool)
 
 
@@ -331,6 +338,14 @@ def main():
         folder.mkdir(parents=True, exist_ok=True)
     queue, posted = load(QUEUE), load(POSTED)
     print(f"Queue: {len(queue)} stories. Posted: {len(posted)}.")
+    passed = []
+    for item in queue:
+        problems = story_check.check(item, queue + posted)
+        if problems:
+            print(f"Skipping {item.get('id')} (story check failed): " + "; ".join(problems))
+        else:
+            passed.append(item)
+    queue = passed
 
     slot = None
     if MODE == "post":
