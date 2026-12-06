@@ -86,7 +86,11 @@ def pick_story(queue, posted):
         last_seen[story.get("genre")] = posted_at(story)
     now = datetime.now(TZ)
 
+    # Variety: never the same genre twice in a row, and (where the queue allows)
+    # never the same story shape twice in a row either.
+    last_shape = history[-1].get("shape") if history else None
     candidates = [s for s in queue if s.get("genre") != last_genre] or queue
+    candidates = [s for s in candidates if s.get("shape") != last_shape] or candidates
     asap = [s for s in candidates if s.get("post_asap")]
     if asap:
         return asap[0]

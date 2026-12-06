@@ -3,11 +3,22 @@
   "title": "A PTA Mom Got My 11-Year-Old Disqualified For Copying Her Son's Science Project. Then He Couldn't Explain One Tiny Hole",
   "trope_label": "Parents, Kids & School",
   "genre": "parents_kids",
+  "shape": "stolen_credit",
   "heartwarming": false,
   "post_asap": false,
   "narrator": "female",
   "voice": "af_bella",
-  "names": ["Joelle", "Wren", "Sloane", "Whitcomb", "Archer", "Lindqvist", "Delacroix", "Tolliver", "Haverford"],
+  "names": [
+    "Joelle",
+    "Wren",
+    "Sloane",
+    "Whitcomb",
+    "Archer",
+    "Lindqvist",
+    "Delacroix",
+    "Tolliver",
+    "Haverford"
+  ],
   "caption": "Who was worse: the mom who copied an 11-year-old's project, or the teacher who believed her without checking?",
   "hook": "The PTA president stood in my daughter's classroom and said she wasn't accusing anyone. She just thought it would be kinder if Wren withdrew from the science fair quietly, so nobody had to be embarrassed. My eleven-year-old had spent two months building that project. Her son couldn't explain the smallest part of his. It took one tiny hole to prove it.",
   "beats": [

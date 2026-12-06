@@ -36,11 +36,16 @@ def check(story, others):
     """Returns a list of problems. Empty list = OK. `others` = every other story
     (queued and posted) the names must not clash with."""
     problems = []
-    for field in ("id", "title", "genre", "caption", "hook", "beats", "narrator", "names"):
+    for field in ("id", "title", "genre", "shape", "caption", "hook", "beats", "narrator", "names"):
         if not story.get(field):
             problems.append(f"missing '{field}'")
     if story.get("genre") and story["genre"] not in GENRES:
         problems.append(f"unknown genre '{story['genre']}'")
+    shapes = CONFIG.get("shapes", {})
+    if story.get("shape") and story["shape"] not in shapes:
+        problems.append(f"unknown shape '{story['shape']}' (see 'shapes' in config.json)")
+    if story.get("heartwarming") and story.get("shape") not in (None, "quiet_kindness"):
+        problems.append("a heartwarming story must use the 'quiet_kindness' shape")
 
     narrator = story.get("narrator")
     if narrator and narrator not in ("male", "female"):

@@ -69,5 +69,15 @@
     "Rivera",
     "Patterson",
     "Miller"
-  ]
+  ],
+  "shapes": {
+    "false_accusation": "Blamed for something they didn't do; the proof is planted early and surfaces through real procedure.",
+    "favouritism": "Someone with power openly favours another person; small concrete pairs show it; public reveal.",
+    "takes_advantage": "Someone keeps using the narrator's car, home, money or time and calls it fair.",
+    "stolen_credit": "Someone passes off the narrator's work, idea or effort as their own.",
+    "entitled_demand": "Someone demands something they aren't owed (a seat, an inheritance, a wedding role, a parking spot).",
+    "cold_rule": "A relative or boss enforces a 'principle' that hurts people; the narrator turns their own logic back on them.",
+    "scam_or_impostor": "A stranger or near-stranger runs a convincing con; one small detail exposes it.",
+    "quiet_kindness": "Heartwarming: a hardship met with kindness that goes both ways and ends on a memorable gesture."
+  }
 }

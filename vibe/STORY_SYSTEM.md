@@ -16,6 +16,25 @@ How Claude writes every Viral Vibe story. Built from the competitor stories Tyle
 - Never ask for likes, follows or subscribes. No "part 2". Every story has a closed ending.
 - The title is specific: who, what, the number, and the turn. Never "so I started digging".
 
+## Genre and shape: two layers of variety
+- **Genre** is the subject: who and where (the 8 genres: family & money, partners & weddings,
+  military & veterans, neighbours, work, parents/kids/school, strangers in public, housing).
+- **Shape** is the conflict, meaning what kind of wrong drives the story (`shapes` in config.json):
+  `false_accusation`, `favouritism`, `takes_advantage`, `stolen_credit`, `entitled_demand`,
+  `cold_rule`, `scam_or_impostor`, and `quiet_kindness` for heartwarming stories.
+- Every story has one of each. The posting run never repeats a genre twice in a row and, where
+  the queue allows, never repeats a shape twice in a row either.
+- When writing, pick a pair not used recently, and mix them up so a shape doesn't always sit
+  in the same genre. Examples:
+  - favouritism at **work** (the boss's nephew gets the promotion);
+  - stolen_credit among **neighbours** (the garden prize);
+  - entitled_demand at a **wedding**;
+  - cold_rule in **housing** (a landlord's "policy");
+  - takes_advantage among **veterans** (a "buddy" borrowing against the VA loan);
+  - scam_or_impostor in **family & money**.
+- The family-revenge pattern from the competitors is one shape among eight. It must never
+  become the whole page.
+
 ## The skeleton (works for every genre)
 1. **Cold-open hook (40–60 words).** The whole injustice in one breath, plus one line
    that promises a turn without spoiling it ("She already knew I hadn't taken it").
