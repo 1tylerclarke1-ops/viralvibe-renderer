@@ -47,7 +47,7 @@ def check(story, others):
         problems.append(f"unknown shape '{story['shape']}' (see 'shapes' in config.json)")
     if story.get("heartwarming") and story.get("shape") not in (None, "quiet_kindness"):
         problems.append("a heartwarming story must use the 'quiet_kindness' shape")
-         lowered = text_of(story).lower()
+    lowered = text_of(story).lower()
     if not story.get("heartwarming"):
         for field in ("refrain", "proof"):
             phrase = str(story.get(field, "")).strip().lower()
