@@ -12,7 +12,11 @@ How Claude writes every Viral Vibe story. Built from the competitor stories Tyle
   posted story, or in `reserved_names` in config.json (competitors' characters).
   Choose names that are distinctive but normal for an American town (Joelle, Wren, Caleb,
   Thaddeus). Avoid the overused AI names: Sarah, Emily, Jake, Mike, Karen, Chad, Brittany.
-- About 2,000 words (1,600–2,600), hook plus 18–24 beats.
+- About 2,900 words (2,400–3,400), hook plus 24–32 beats. At voice speed 1.15 that is about 14 minutes.
+- `refrain`: the villain's exact line, 3–8 words. It must appear at least 5 times in the story.
+- `proof`: the proof / symbol object's name, 1–4 words, named at least 5 times.
+- `twist`: one sentence saying which of our own twists this story uses (see "Our own tone and twists").
+  (`refrain`, `proof` and `twist` are not needed for heartwarming stories.)
 - Never ask for likes, follows or subscribes. No "part 2". Every story has a closed ending.
 - The title is specific: who, what, the number, and the turn. Never "so I started digging".
 
