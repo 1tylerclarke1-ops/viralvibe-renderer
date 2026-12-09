@@ -39,38 +39,57 @@ How Claude writes every Viral Vibe story. Built from the competitor stories Tyle
 - The family-revenge pattern from the competitors is one shape among eight. It must never
   become the whole page.
 
-## The skeleton (works for every genre)
-1. **Cold-open hook (40–60 words).** The whole injustice in one breath, plus one line
-   that promises a turn without spoiling it ("She already knew I hadn't taken it").
-2. **Who I am (1 beat).** Name, age, job, made-up American town, the household.
-3. **Plant the proof (1–2 beats).** Before anything goes wrong, show the detail that will
-   later save the narrator: a time card, a rule, a log, a receipt, a photo. End it with
-   "Remember that." Viewers knowing the truth early is what makes the unfairness hurt.
-4. **Show the imbalance with small, concrete pairs.** "She got a car at 16. I got a bus
-   pass." "Her kids' paintings are on the fridge. His drawings are in the junk drawer."
-5. **The wrong.** The villain sounds reasonable and even generous: "I'm not angry",
-   "I don't want you to have a record", "I'm just being honest", "it's about independence".
-   A cartoon villain gets likes. A reasonable-sounding one gets comments.
-6. **The enabler believes it.** A partner, parent or teacher picks the easy answer.
-   Explain why (ego, favouritism, money, reputation) so it's believable.
-7. **A second wave.** Just when it should end, the villain doubles down or reframes the
-   victim ("he has behavioural issues", "she's jealous", "she's unstable"). Other people
-   start to believe it. This is the low point.
-8. **The proof surfaces through real procedure.** Pawn records, a detective, a doctor's
-   notes, CPS, a bank statement, a landlord, a court date, a school district rule. The
-   narrator stays calm and organised, never screaming.
-9. **The public reveal.** A family dinner, a birthday, a hearing, a meeting. The evidence
-   goes on the table, side by side.
-10. **An ally switches sides.** The villain's own partner, sibling or child says "that's
-    not okay". This one line often lands harder than the evidence.
-11. **The villain's last speech.** Self-justifying and reasonable-sounding, which shows
-    who they really are ("He would have bounced back").
-12. **The knockout line.** Short and quiet, from the narrator or, even better, from a child.
-13. **Consequences that add up.** Money returned with exact figures, a car sold, a
-    custody order, a job lost. Fair rather than gleeful.
-14. **The closing image.** A callback to an object planted early: the folded drawing, the
-    key left in the dish, the calendar with no circles, the bank band still around the
-    cash. End on the image or one short line. Never on a moral lecture.
+## The long-form skeleton (about 14 minutes)
+Our 14-step skeleton plus the long-form machinery the big Starter Stories reels use
+(studied 8 Dec 2026, structure only). Percentages are of the story's words.
+
+1. **Hook = title line (40–60 words, spoken first).** The whole injustice in one breath:
+   who, the villain's line in quotes, one hard number, and a promised turn.
+2. **Open inside the wrong (0–8%).** Beat 1 is the confrontation, not backstory. The
+   `refrain` is said within the first 4 sentences, and the narrator answers in one short
+   line. Fold "who I am" (name, age, job, town) into this scene in a sentence or two.
+3. **Plant the proof (by 10%).** The `proof` detail that will later save the narrator.
+   End it with "Remember that."
+4. **Rounds (10–30%).** 3–5 escalating rounds, signposted by days or dates ("Monday…",
+   "By Thursday…"). Each round: the villain's demand, the refrain obeyed to the letter or
+   thrown back, then a public consequence. Use small concrete pairs to show the imbalance.
+5. **The enabler believes it.** A partner, parent or boss picks the easy answer. Say why.
+6. **The counter-attack (30–45%).** "I thought the worst was over. I was wrong." The
+   villain reframes the victim and makes it formal: a real deadline, real procedure.
+7. **Ally + building the case (45–55%).** A confidant helps. The narrator stays calm and
+   organised and names the proof every time it appears.
+8. **The recap (about 55%).** The narrator tells the whole story so far to someone with
+   power, in 120–200 words. People who scrolled in late catch up here.
+9. **Our twist (55–70%).** The thing the formula doesn't predict (see below). Stakes rise.
+10. **The temptation (70–78%).** The villain offers a deal or turns sweet. The narrator
+    nearly accepts; an ally or a planted detail shows why not.
+11. **The public reveal (78–92%).** A family or formal setting. The villain's rehearsed
+    version, then the proof side by side, then someone quotes the refrain back, then an
+    ally switches sides ("that's not okay"), then the villain's last speech
+    (reasonable-sounding and self-justifying).
+12. **The knockout line.** Short and quiet, from the narrator or, even better, a child.
+13. **Consequences that add up.** Exact figures. Fair rather than gleeful.
+14. **The closing image (last 2–3 sentences).** The proof / symbol object, now meaning
+    something new. End on the image. Never on a moral.
+
+## Repetition that holds a long video
+- Refrain 5–10 times. Proof named 5–10 times. Day or date signposts every few beats.
+- One recap at about 55%. The climax quotes the opening line back.
+- Every repeat lands in a new situation and means a little more. Never paste the same
+  sentence twice.
+
+## Our own tone and twists (what makes it Viral Vibe, not a copy)
+- **Tone:** a calm, dry, organised narrator, warm about the people who help, never
+  gleeful or cruel. Real-life logic first. Short sentences, but full scenes, not summary.
+- **Every revenge story needs ONE twist of our own.** Pick one and write it in `twist`:
+  - the "Remember that." detail pays off in a way nobody saw coming;
+  - an earlier kindness by the narrator comes back as the key (our heartwarming DNA);
+  - the ally who switches sides is the villain's own partner, child or parent;
+  - a status flip the viewer learns before the villain does;
+  - the villain's backstory explains them without excusing them.
+- **Their machinery is fine; their props are not.** Never use "know your place", an
+  "I hope you're happy" exit line, a file-metadata reveal, a donuts peace offering, or an
+  HR escort with a cardboard box as the ending.
 
 ## The symbol object (the most reliable pattern)
 Every strong competitor story carries one physical object through the whole story:
@@ -94,7 +113,8 @@ it early, let it change meaning in the middle, and close on it. Pick the object 
 - The narrator is never a pushover and never cruel.
 
 ## Heartwarming stories (every ~36 hours)
-Same skeleton, but the "wrong" is a hardship, not a villain. Kindness shown in scenes and
+Same length (about 2,900 words). Use the day signposts and the recap, but no refrain, no
+rounds, no temptation and no revenge climax. The "wrong" is a hardship, not a villain. Kindness shown in scenes and
 going both ways, no grudges or estranged family, and a memorable final gesture using the
 symbol object.
 
