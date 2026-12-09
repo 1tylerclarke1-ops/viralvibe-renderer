@@ -55,7 +55,7 @@ def kokoro_speech(marker, text, dest):
     voice = kokoro_voice(marker.split(":", 1)[1])
     text = str(text or "").strip() or "."
     chunks, words, offset = [], [], 0.0
-    for result in _KOKORO(text, voice=voice, speed=1.0):
+    for result in _KOKORO(text, voice=voice, speed=1.15):
         audio = result.audio if hasattr(result, "audio") else result[2]
         if audio is None:
             continue
