@@ -13,7 +13,8 @@ VIBE = Path(__file__).parent
 CONFIG = json.loads((VIBE / "config.json").read_text())
 GENRES = {"family_money", "relationships", "military_veterans", "neighbours",
           "workplace", "parents_kids", "strangers_public", "housing"}
-MIN_WORDS, MAX_WORDS = 1600, 2600
+MIN_WORDS, MAX_WORDS = 2400, 3400
+BORROWED = ["know your place", "i hope you're happy"]
 BANNED = [r"\blike and (follow|subscribe)\b", r"\bsubscrib", r"\bfollow (me|us|for)\b",
           r"\bhit (that|the) like\b", r"\bpart two\b", r"\bpart 2\b", r"\bto be continued\b"]
 BANNED_TITLE = [r"started digging", r"you won'?t believe", r"\bwhat happened next\b"]
@@ -46,6 +47,19 @@ def check(story, others):
         problems.append(f"unknown shape '{story['shape']}' (see 'shapes' in config.json)")
     if story.get("heartwarming") and story.get("shape") not in (None, "quiet_kindness"):
         problems.append("a heartwarming story must use the 'quiet_kindness' shape")
+         lowered = text_of(story).lower()
+    if not story.get("heartwarming"):
+        for field in ("refrain", "proof"):
+            phrase = str(story.get(field, "")).strip().lower()
+            if not phrase:
+                problems.append(f"missing '{field}' (long-form skeleton, see STORY_SYSTEM.md)")
+            elif lowered.count(phrase) < 5:
+                problems.append(f"'{field}' appears {lowered.count(phrase)} times (needs 5+)")
+        if not str(story.get("twist", "")).strip():
+            problems.append("missing 'twist' (our own twist, see STORY_SYSTEM.md)")
+    for phrase in BORROWED:
+        if phrase in lowered:
+            problems.append(f"uses a competitor's stock line ('{phrase}')") 
 
     narrator = story.get("narrator")
     if narrator and narrator not in ("male", "female"):
@@ -60,7 +74,7 @@ def check(story, others):
     text = text_of(story)
     words = len(text.split())
     if not MIN_WORDS <= words <= MAX_WORDS:
-        problems.append(f"{words} words (aim for about 2,000; allowed {MIN_WORDS}-{MAX_WORDS})")
+        problems.append(f"{words} words (aim for about 2,900; allowed {MIN_WORDS}-{MAX_WORDS})")
     for pattern in BANNED:
         if re.search(pattern, text, re.I) or re.search(pattern, story.get("caption", ""), re.I):
             problems.append(f"asks for likes/follows or a sequel ('{pattern}')")
