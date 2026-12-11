@@ -1,0 +1,25 @@
+name: Add AI label to a posted video
+
+# Run by hand: adds Facebook's "AI info" label to one video that is already posted.
+on:
+  workflow_dispatch:
+    inputs:
+      video_id:
+        description: "Facebook video id (facebook_video_id in vibe/posted/<story>.json)"
+        required: true
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q -r requirements.txt
+      - name: Label
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          VIDEO_ID: ${{ inputs.video_id }}
+        run: python -c "import os, vibe_post; print(vibe_post.label_ai(os.environ['VIDEO_ID']))"

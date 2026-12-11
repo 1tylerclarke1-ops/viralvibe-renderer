@@ -304,21 +304,40 @@ def label_ai(video_id):
     """Facebook's own "AI info" label (not the hashtag). Graph API v27 lets a Page post's
     AI self-disclosure be set with is_ai_generated on POST /{post-id}. The video's feed
     post may take a moment to exist after upload, so this retries."""
-    last = None
-    for attempt in range(6):
+    v27 = "https://graph.facebook.com/v27.0"
+    errors = []
+    for attempt in range(4):
+        errors = []
+        targets = []
         try:
-            data = fb(requests.get(f"https://graph.facebook.com/v27.0/{video_id}",
-                                   params={"fields": "post_id", "access_token": TOKEN}, timeout=60), "Post lookup")
-            post_id = data.get("post_id")
-            if not post_id:
-                raise RuntimeError("Facebook has not made the post yet")
-            fb(requests.post(f"https://graph.facebook.com/v27.0/{post_id}",
-                             data={"is_ai_generated": "true", "access_token": TOKEN}, timeout=60), "AI label")
-            return "AI label set"
+            data = fb(requests.get(f"{v27}/{video_id}", params={"fields": "post_id", "access_token": TOKEN},
+                                   timeout=60), "Post lookup")
+            if data.get("post_id"):
+                targets.append(data["post_id"])
         except Exception as error:
-            last = error
-            time.sleep(20)
-    return f"AI label failed: {last}"
+            errors.append(str(error))
+        try:
+            page_id, _ = page_info()
+            targets.append(f"{page_id}_{video_id}")
+        except Exception as error:
+            errors.append(str(error))
+        # 1) is_ai_generated on the Page post, trying both id forms Facebook uses.
+        for target in dict.fromkeys(targets):
+            try:
+                fb(requests.post(f"{v27}/{target}", data={"is_ai_generated": "true", "access_token": TOKEN},
+                                 timeout=60), f"AI label on {target}")
+                return f"AI label set on post {target}"
+            except Exception as error:
+                errors.append(str(error))
+        # 2) The video's own label field.
+        try:
+            fb(requests.post(f"{v27}/{video_id}", data={"video_labels": json.dumps(["LABELED_AI_GENERATED"]),
+                                                         "access_token": TOKEN}, timeout=60), "AI label on video")
+            return "AI label set on video"
+        except Exception as error:
+            errors.append(str(error))
+        time.sleep(20)
+    return "AI label failed: " + " | ".join(errors)
 
 
 def comment(video_id, message):
