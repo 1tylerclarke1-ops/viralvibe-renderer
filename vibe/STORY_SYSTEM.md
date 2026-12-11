@@ -20,6 +20,13 @@ How Claude writes every Viral Vibe story. Built from the competitor stories Tyle
 - Never ask for likes, follows or subscribes. No "part 2". Every story has a closed ending.
 - The title is specific: who, what, the number, and the turn. Never "so I started digging".
 
+## The three proof reads and the maths list
+Every story goes through `vibe/REVIEW.md` (the Base44 editor pass and story check, ported,
+plus our real-life & numbers pass), written up in `vibe/reviews/<id>.md`. Every figure goes
+in the story's `maths` list as a sum the checker works out. `twist_type` is one of
+`twist_types` in config.json and can't repeat the last 2 posts or another queued story.
+No real towns or cities (config `real_places`): invented American towns, US states are fine.
+
 ## Genre and shape: two layers of variety
 - **Genre** is the subject: who and where (the 8 genres: family & money, partners & weddings,
   military & veterans, neighbours, work, parents/kids/school, strangers in public, housing).
