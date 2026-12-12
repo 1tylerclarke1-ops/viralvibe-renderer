@@ -1,0 +1,19 @@
+name: Check a posted video
+
+on:
+  workflow_dispatch:
+    inputs:
+      video_id:
+        description: "Facebook video id"
+        required: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          VID: ${{ inputs.video_id }}
+        run: |
+          curl -s "https://graph.facebook.com/v27.0/$VID?fields=status,published,permalink_url,post_id,created_time,length&access_token=$TOKEN"
