@@ -1,0 +1,74 @@
+name: Keeper (starts posts on time)
+
+# GitHub's own schedule is unreliable on small repos (runs skipped for hours).
+# The keeper is a relay that never depends on it: it sleeps until the next start
+# time, starts "Vibe Stories (no Base44)" in post mode, then starts itself again.
+# Runs are free on a public repo. The hourly schedule below only restarts the relay
+# if it ever breaks; a second keeper never runs alongside the first.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "7 * * * *"
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: keeper
+  cancel-in-progress: false
+
+jobs:
+  keep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - name: Wait for the next start time
+        id: wait
+        run: |
+          python3 - <<'EOF'
+          import os, time
+          from datetime import datetime, timedelta
+          from zoneinfo import ZoneInfo
+          tz = ZoneInfo("Europe/London")
+          # Posts are at 12:00 and 19:00. A render takes about 25 minutes, so start
+          # at :30 before, with a catch-up start 15 minutes after each slot.
+          starts = ["11:30", "12:15", "18:30", "19:15"]
+          now = datetime.now(tz)
+          times = []
+          for day in (0, 1):
+              for s in starts:
+                  h, m = map(int, s.split(":"))
+                  t = (now + timedelta(days=day)).replace(hour=h, minute=m, second=0, microsecond=0)
+                  if t > now + timedelta(seconds=30):
+                      times.append(t)
+          nxt = min(times)
+          limit = timedelta(hours=5, minutes=30)  # stay inside GitHub's 6-hour job limit
+          wait = nxt - now
+          post = wait <= limit
+          sleep = wait if post else limit
+          print(f"Now {now:%a %H:%M}. Next start {nxt:%a %H:%M}. "
+                + (f"Sleeping {sleep} then starting a post." if post else f"Sleeping {sleep}, then handing over."))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write(f"post={'true' if post else 'false'}\n")
+          time.sleep(max(0, sleep.total_seconds()))
+          EOF
+
+      - name: Start the post run
+        if: steps.wait.outputs.post == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X POST "repos/${{ github.repository }}/actions/workflows/vibe-post.yml/dispatches" \
+            -f ref=main -f 'inputs[mode]=post' && echo "Post run started."
+
+      - name: Hand over to the next keeper
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in 1 2 3; do
+            gh api -X POST "repos/${{ github.repository }}/actions/workflows/keeper.yml/dispatches" -f ref=main && exit 0
+            sleep 20
+          done
+          exit 1
