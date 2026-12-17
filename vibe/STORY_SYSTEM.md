@@ -16,6 +16,28 @@ Tyler felt the page had drifted into copying competitors. Every new story goes b
 - **Model story:** `2026-12-17-red-diary`, approved by Tyler. Copy its tone (calm, dry, specific),
   never its plot, its objects or its "reads the numbers out at dinner" ending.
 
+### Set a `backdrop` that fits the story
+Never leave it to chance (a random pick put a US diner behind an English kitchen). Don't repeat the
+last few posts' `backdrop_used`. Base: `https://media.base44.com/images/public/6afeea6a6761ba7b66036922/`
+- Laundrette interior: `ddeeeb89a_ChatGPT_Image_Nov_19__2026__03_11_46_PM-1.png`
+- Cafe table: `9752322c1_ChatGPT_Image_Nov_19__2026__03_11_47_PM-2.png`
+- Train window seat: `cb786b4a5_ChatGPT_Image_Nov_19__2026__03_11_47_PM-3.png`
+- Reading nook: `db059a5da_ChatGPT_Image_Nov_19__2026__03_11_48_PM-4.png`
+- Bedroom at night: `dfe90421b_generated_image.png`
+- Night bookshop: `2aeb93bb2_generated_image.png`
+- Midnight kitchen: `71fe610d8_generated_image.png`
+- Attic skylight: `182473ce6_generated_image.png`
+- Night bus: `48c9fc799_generated_image.png`
+- Rooftop greenhouse: `cb7fa9c40_generated_image.png`
+- Bakery after closing: `0022e8073_generated_image.png`
+- Desk at night: `cf67aacdb_generated_image.png`
+- Station waiting room: `0fe6fd0c0_generated_image.png`
+- Antique shop window: `5790be81e_generated_image.png`
+- Fireplace living room: `7739ef227_generated_image.png`
+- Library reading room: `c88e7ad50_generated_image.png`
+- Vintage caravan: `2ffedd6b2_generated_image.png`
+- Corner shop aisle: `78b1e0821_generated_image.png`
+
 ## Hard rules (the checker refuses the story otherwise)
 - `narrator` is `male` or `female`, and the voice matches it. A woman's name for the
   narrator means a female voice (`af_...`), a man's name means a male voice (`am_...`).

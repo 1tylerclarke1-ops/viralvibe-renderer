@@ -35,7 +35,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
+      # Newest files on the branch, so a run that waited behind another never re-posts its story.
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
 
       - uses: actions/setup-python@v5
         with:
@@ -61,7 +64,7 @@ jobs:
           STORY_ID: ${{ inputs.story_id }}
           FORCE: ${{ inputs.force && '1' || '' }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
-          LEAD_MINUTES: "25"
+          LEAD_MINUTES: "45"
         run: python vibe_post.py
 
       - name: Keep the preview
