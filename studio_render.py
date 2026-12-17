@@ -42,17 +42,21 @@ SETTLE_BLEND = 0.15  # seconds a clip blends into the frame it stopped on
 # ---------------------------------------------------------------------------
 
 _KOKORO = None
+_KOKORO_LANG = None
 
 
 def kokoro_speech(marker, text, dest):
     """Speaks `text` in the Kokoro voice named by the marker; returns a WAV path."""
-    global _KOKORO
+    global _KOKORO, _KOKORO_LANG
     import numpy as np
     import soundfile as sf
-    if _KOKORO is None:
+    recipe = marker.split(":", 1)[1]
+    # Voices starting "b" (bf_emma, bm_george) are British and need British pronunciation.
+    lang = "b" if recipe.strip().startswith(("bf_", "bm_")) else "a"
+    if _KOKORO is None or _KOKORO_LANG != lang:
         from kokoro import KPipeline
-        _KOKORO = KPipeline(lang_code="a")
-    voice = kokoro_voice(marker.split(":", 1)[1])
+        _KOKORO, _KOKORO_LANG = KPipeline(lang_code=lang), lang
+    voice = kokoro_voice(recipe)
     text = str(text or "").strip() or "."
     chunks, words, offset = [], [], 0.0
     for result in _KOKORO(text, voice=voice, speed=1.15):

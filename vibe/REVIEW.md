@@ -51,7 +51,7 @@ under "Flagged for Tyler".
    owner from scene to scene.
 4. Clean: nothing cut off, nothing repeated or retold from an earlier beat.
 5. Safe: no real business at fault, no real people, NO REAL TOWN OR CITY (invented
-   American town; US states are fine), no Reddit.
+   British town), no Reddit.
 6. No asks for likes, comments, follows, shares or subscribes.
 
 ## 3. Real-life & numbers (our own addition)

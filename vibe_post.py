@@ -379,6 +379,9 @@ def main():
             if not slot:
                 print("No slot due. Nothing to do.")
                 return
+            # Optional "not_before" (UK date and time): hold a story back until then.
+            queue = [s for s in queue if not s.get("not_before")
+                     or datetime.fromisoformat(s["not_before"]).replace(tzinfo=TZ) <= datetime.now(TZ)]
             print(f"Slot due: {slot:%H:%M}")
 
     story = pick_story(queue, posted)

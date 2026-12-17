@@ -4,14 +4,25 @@ How Claude writes every Viral Vibe story. Built from the competitor stories Tyle
 (structure only, never plots, names or lines) and from what our own posts have taught us.
 `story_check.py` enforces the hard rules. This file covers the craft.
 
+## House style from 17 Dec 2026: the original voice (overrides anything below that disagrees)
+Tyler felt the page had drifted into copying competitors. Every new story goes back to:
+- **UK setting.** British spelling and words (Mum, chemist, standing order, tea towel), pounds,
+  UK procedures. Invented British towns only, never a real town or city. No HOA, trailers, dollars.
+- **A British voice:** `bf_emma`, `bf_isabella`, `bm_george`, `bm_fable`. Not the last post's voice.
+- **One clear conflict** that fits in a sentence. No mashed-up premises.
+- **Short, specific title:** one line, about 8 to 14 words, 80 characters at most. Never two or three sentences.
+- **No repeated ideas.** Read the titles in `vibe/posted/` and `vibe/queue/` first. No more
+  "silent stranger at Number X" stories.
+- **Model story:** `2026-12-17-red-diary`, approved by Tyler. Copy its tone (calm, dry, specific),
+  never its plot, its objects or its "reads the numbers out at dinner" ending.
+
 ## Hard rules (the checker refuses the story otherwise)
 - `narrator` is `male` or `female`, and the voice matches it. A woman's name for the
   narrator means a female voice (`af_...`), a man's name means a male voice (`am_...`).
   Set `voice` explicitly and pick one that isn't the last post's voice.
 - `names` lists every named person and pet. No name may appear in any other queued or
   posted story, or in `reserved_names` in config.json (competitors' characters).
-  Choose names that are distinctive but normal for an American town (Joelle, Wren, Caleb,
-  Thaddeus). Avoid the overused AI names: Sarah, Emily, Jake, Mike, Karen, Chad, Brittany.
+  Choose names that are distinctive but normal for a British town (Ros, Gwen, Bethan, Keith). Avoid the overused AI names: Sarah, Emily, Jake, Mike, Karen, Chad, Brittany.
 - About 2,900 words (2,400–3,400), hook plus 24–32 beats. At voice speed 1.15 that is about 14 minutes.
 - `refrain`: the villain's exact line, 3–8 words. It must appear at least 5 times in the story.
 - `proof`: the proof / symbol object's name, 1–4 words, named at least 5 times.
